@@ -1,7 +1,7 @@
-/* Consumption History Card 1.0.0 – erzeugt mit build.py, bitte in src/ ändern */
+/* Consumption History Card 1.1.0 – erzeugt mit build.py, bitte in src/ ändern */
 /* Erstellt mit Unterstützung von Claude (KI-Assistent von Anthropic), Code überwiegend KI-generiert. */
 (() => {
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 const I18N = {};
 I18N.de = {
   "type_year_start": "Jahresanfang",
@@ -53,7 +53,9 @@ I18N.de = {
   "editor_years": "Jahre zurück",
   "editor_months": "Monate zurück",
   "editor_weeks": "Wochen zurück",
-  "editor_days": "Tage zurück"
+  "editor_days": "Tage zurück",
+  "editor_meter_number": "Zählernummer",
+  "meter_number": "Zähler-Nr. {number}"
 };
 
 I18N.en = {
@@ -106,7 +108,9 @@ I18N.en = {
   "editor_years": "Years back",
   "editor_months": "Months back",
   "editor_weeks": "Weeks back",
-  "editor_days": "Days back"
+  "editor_days": "Days back",
+  "editor_meter_number": "Meter number",
+  "meter_number": "Meter no. {number}"
 };
 
 I18N.fr = {
@@ -159,7 +163,9 @@ I18N.fr = {
   "editor_years": "Années en arrière",
   "editor_months": "Mois en arrière",
   "editor_weeks": "Semaines en arrière",
-  "editor_days": "Jours en arrière"
+  "editor_days": "Jours en arrière",
+  "editor_meter_number": "Numéro de compteur",
+  "meter_number": "Compteur n° {number}"
 };
 
 const CARD = "consumption-history-card";
@@ -272,6 +278,7 @@ function configForm() {
       { name: "entities", selector: { object: { multiple: true, label_field: "entity", description_field: "name", fields: {
         entity: field("entity", { entity: { domain: ["sensor", "input_number", "number", "counter"] } }, true),
         name: field("name", { text: {} }),
+        meter_number: field("meter_number", { text: {} }),
         icon: field("icon", { icon: {} }),
         decimals: field("decimals", { number: { mode: "box", min: 0, max: 6, step: 1 } }),
         use_sum: field("use_sum", { boolean: {} }),
@@ -532,6 +539,12 @@ class ConsumptionHistoryCard extends HTMLElement {
     if (html !== this._html) this.shadowRoot.querySelector(".content").innerHTML = this._html = html;
   }
 
+  /** Optional meter number; YAML may deliver it as a number, so compare as text. */
+  _meter(item) {
+    const number = String(item.meter_number ?? "").trim();
+    return number ? `<div class="sub">${esc(this._t("meter_number", { number }))}</div>` : "";
+  }
+
   _section(item, index) {
     const state = this._hass.states[item.entity];
     if (!state) return `<section class="warn">${esc(this._t("entity_missing", { entity: item.entity }))}</section>`;
@@ -570,7 +583,7 @@ class ConsumptionHistoryCard extends HTMLElement {
     return `<section>
       <div class="head" data-entity="${esc(item.entity)}">
         <ha-icon icon="${esc(icon)}"></ha-icon>
-        <div class="name">${esc(item.name || state.attributes.friendly_name || item.entity)}</div>
+        <div class="name">${esc(item.name || state.attributes.friendly_name || item.entity)}${this._meter(item)}</div>
         <div class="current">${current === null ? esc(this._t("unavailable")) : fmt(current)}</div>
       </div>${rows}</section>`;
   }

@@ -19,7 +19,7 @@ Zeigt aktuelle Zähler-/Verbrauchswerte neben frei wählbaren Stichtagen, mit Ve
 
 1. Den Inhalt von `dist/` nach `/config/www/consumption-history-card/` kopieren.
 2. Einstellungen → Dashboards → ⋮ → Ressourcen → Ressource hinzufügen
-   - URL: `/local/consumption-history-card/consumption-history-card.js?v=1.0.0`
+   - URL: `/local/consumption-history-card/consumption-history-card.js?v=1.1.0`
    - Typ: JavaScript-Modul
 3. Gab es den Ordner `www` vorher nicht: Home Assistant neu starten. Danach den Browser neu laden.
 
@@ -31,6 +31,7 @@ title: Verbrauch
 entities:
   - entity: sensor.stromzaehler_gesamt      # an eigene Entität anpassen
     name: Strom
+    meter_number: "1ESY1234567890"           # optional, in Anführungszeichen
     decimals: 1
     manual_values:                           # optional: greift nur, wenn nichts aufgezeichnet ist
       "2026-01-01": 12345.6
@@ -70,6 +71,7 @@ Jeder Stichtag kann einen eigenen `name` haben. Eine Entität kann mit eigenem `
 | Option | Standard | Bedeutung |
 |---|---|---|
 | `title` | – | Überschrift |
+| `meter_number` (je Entität) | – | Zählernummer, wird unter dem Namen angezeigt |
 | `decimals` | 1 | Nachkommastellen (auch je Entität) |
 | `show_percent` | true | Prozentwert anzeigen (bezogen auf den Stichtagswert) |
 | `editable` | true | Stift zur manuellen Eingabe anzeigen |

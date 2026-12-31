@@ -9,6 +9,7 @@ function configForm() {
       { name: "entities", selector: { object: { multiple: true, label_field: "entity", description_field: "name", fields: {
         entity: field("entity", { entity: { domain: ["sensor", "input_number", "number", "counter"] } }, true),
         name: field("name", { text: {} }),
+        meter_number: field("meter_number", { text: {} }),
         icon: field("icon", { icon: {} }),
         decimals: field("decimals", { number: { mode: "box", min: 0, max: 6, step: 1 } }),
         use_sum: field("use_sum", { boolean: {} }),

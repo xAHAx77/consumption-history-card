@@ -48,5 +48,7 @@ I18N.de = {
   "editor_years": "Jahre zurück",
   "editor_months": "Monate zurück",
   "editor_weeks": "Wochen zurück",
-  "editor_days": "Tage zurück"
+  "editor_days": "Tage zurück",
+  "editor_meter_number": "Zählernummer",
+  "meter_number": "Zähler-Nr. {number}"
 };

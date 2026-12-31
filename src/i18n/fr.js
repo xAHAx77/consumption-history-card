@@ -48,5 +48,7 @@ I18N.fr = {
   "editor_years": "Années en arrière",
   "editor_months": "Mois en arrière",
   "editor_weeks": "Semaines en arrière",
-  "editor_days": "Jours en arrière"
+  "editor_days": "Jours en arrière",
+  "editor_meter_number": "Numéro de compteur",
+  "meter_number": "Compteur n° {number}"
 };

@@ -236,6 +236,12 @@ class ConsumptionHistoryCard extends HTMLElement {
     if (html !== this._html) this.shadowRoot.querySelector(".content").innerHTML = this._html = html;
   }
 
+  /** Optional meter number; YAML may deliver it as a number, so compare as text. */
+  _meter(item) {
+    const number = String(item.meter_number ?? "").trim();
+    return number ? `<div class="sub">${esc(this._t("meter_number", { number }))}</div>` : "";
+  }
+
   _section(item, index) {
     const state = this._hass.states[item.entity];
     if (!state) return `<section class="warn">${esc(this._t("entity_missing", { entity: item.entity }))}</section>`;
@@ -274,7 +280,7 @@ class ConsumptionHistoryCard extends HTMLElement {
     return `<section>
       <div class="head" data-entity="${esc(item.entity)}">
         <ha-icon icon="${esc(icon)}"></ha-icon>
-        <div class="name">${esc(item.name || state.attributes.friendly_name || item.entity)}</div>
+        <div class="name">${esc(item.name || state.attributes.friendly_name || item.entity)}${this._meter(item)}</div>
         <div class="current">${current === null ? esc(this._t("unavailable")) : fmt(current)}</div>
       </div>${rows}</section>`;
   }

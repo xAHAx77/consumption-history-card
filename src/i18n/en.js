@@ -48,5 +48,7 @@ I18N.en = {
   "editor_years": "Years back",
   "editor_months": "Months back",
   "editor_weeks": "Weeks back",
-  "editor_days": "Days back"
+  "editor_days": "Days back",
+  "editor_meter_number": "Meter number",
+  "meter_number": "Meter no. {number}"
 };
